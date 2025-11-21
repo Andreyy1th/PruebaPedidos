@@ -1,0 +1,507 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #f5f5f5;
+  color: #222;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* ======= Header y footer ======= */
+.sitio-header {
+  background: #222;
+  color: #fff;
+  padding: 14px 0;
+  position: sticky; /* que se quede fijo arriba al hacer scroll */
+  top: 0;
+  z-index: 100;
+}
+
+.header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-sitio {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.brand-texto .sitio-titulo {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.brand-texto .sitio-subtitulo {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.icono-carrito {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icono-carrito svg {
+  display: block;
+}
+
+.texto-carrito {
+  font-size: 0.9rem;
+}
+
+.btn-header-carrito {
+  white-space: nowrap;
+  padding-inline: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-carrito {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #ff7a00;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-carrito-vacio {
+  opacity: 0.5;
+}
+
+.sitio-footer {
+  margin-top: 30px;
+  padding: 18px 0 8px;
+  background: #222;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.footer-col {
+  min-width: 0;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-footer {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.footer-nombre {
+  margin: 15px;
+  font-weight: 600;
+}
+
+.footer-demo {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #ccc;
+}
+
+.footer-titulo {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.footer-texto {
+  margin: 0;
+  color: #ddd;
+}
+
+/* Redes sociales */
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #ff7a00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff7a00;
+  transition: 0.25s;
+}
+
+.footer-social a:hover {
+  background: #ff7a00;
+  color: #000;
+  transform: translateY(-1px);
+}
+
+.footer-social svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor; /* usa el color del link */
+}
+
+.footer-copy {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+/* ======= Bloques ======= */
+.bloque {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 20px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.bloque-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.bloque-header p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.texto-secundario {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+/* ======= Menú ======= */
+.grid-productos {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(210px, 1fr)
+  ); /* un poco más compacto */
+  gap: 16px;
+}
+
+.tarjeta-producto {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #e3e3e3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tarjeta-producto:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-producto h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  min-height: 38px;
+}
+
+.tarjeta-producto p {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: #555;
+  min-height: 40px; /* bloque fijo para descripción */
+}
+
+.tarjeta-precio {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.producto-imagen {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.producto-imagen-wrapper {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden; /* para que el badge respete los bordes redondeados */
+}
+
+/* Badge genérico de estado */
+.badge-estado {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Badge específico de agotado */
+.badge-agotado {
+  background: #000000c9;
+}
+
+.badge-pocas {
+  background: #317f04d7;
+}
+
+/* ======= Botones ======= */
+.btn {
+  cursor: pointer;
+  border-radius: 999px;
+  border: none;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+/* Ajuste general para botones dentro de formularios/bloques */
+.btn + .btn {
+  margin-left: 8px;
+}
+
+
+.btn-primario {
+  background: #ff7a00;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  transition: background 0.2s;
+}
+
+.btn-primario:hover {
+  background: #e36c00;
+}
+
+.btn-primario:disabled {
+  background: #ccc;
+  border-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-secundario {
+  background: transparent;
+  color: #ff7a00;
+  border: 2px solid #ff7a00;
+  padding: 10px 16px;
+  transition: 0.2s;
+}
+
+.btn-secundario:hover {
+  background: rgba(255, 123, 0, 0.129);
+}
+
+.btn-terciario {
+  background: transparent;
+  border: none;
+  color: #ff7a00;
+  padding: 6px 4px;
+  border-bottom: 2px solid transparent;
+  transition: 0.2s;
+}
+
+.btn-terciario:hover {
+  border-bottom: 2px solid #ff7a00;
+}
+
+.btn-terciario-activo {
+  border-bottom: 2px solid #ff7a00;
+}
+
+/* ======= Carrito ======= */
+.tabla-carrito {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla-carrito th,
+.tabla-carrito td {
+  padding: 6px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.tabla-carrito thead th {
+  background: #f0f0f0;
+}
+
+/* ======= Formularios ======= */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.form-grupo label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.form-grupo input,
+.form-grupo select {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+/* ======= Barra de categorías tipo app (rediseñada) ======= */
+.barra-categorias {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+  margin: 0 -4px 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+}
+
+.barra-categorias::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.chip-categoria {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #333;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  transition: 0.15s;
+  white-space: nowrap;
+}
+
+.chip-activa {
+  background: #fff;
+  border: 2px solid #ff7a00;
+  color: #ff7a00;
+  font-weight: 600;
+}
+
+/* ======= Responsivo ======= */
+@media (max-width: 600px) {
+  .sitio-header {
+    padding: 14px 0;
+  }
+
+  .logo-sitio {
+    width: 42px;
+    height: 42px;
+  }
+
+  .header-flex {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .brand-texto .sitio-titulo {
+    font-size: 1.05rem;
+  }
+
+  .brand-texto .sitio-subtitulo {
+    font-size: 0.8rem;
+  }
+
+  .btn-header-carrito {
+    padding-inline: 10px;
+    padding-block: 4px;
+    font-size: 0.8rem;
+  }
+
+  .texto-carrito {
+    font-size: 0.8rem;
+  }
+
+  .badge-carrito {
+    min-width: 16px;
+    height: 16px;
+    font-size: 0.7rem;
+  }
+
+  .producto-imagen {
+    height: 150px;
+  }
+
+  .sitio-footer {
+    padding: 14px 0 8px;
+  }
+
+  .footer-grid {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    align-items: flex-start;
+  }
+
+  .btn-cantidad{
+    padding: 4px 8px;
+    font-weight: 400;
+}
+
+.btn-peligro{
+    padding: 6px 12px;
+}
+
+}
